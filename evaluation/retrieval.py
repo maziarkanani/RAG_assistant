@@ -72,26 +72,47 @@ def main():
                     row[budget].append(evidence_recall(question.evidence, texts, budget))
 
     report = {"split": args.split, "papers": len(documents), "questions": len(questions)}
-    report["systems"] = {}
-    for name, row in scores.items():
-        line = {}
-        for budget, values in row.items():
-            low, high = interval(values, groups)
-            mean = sum(values) / len(values)
-            line[budget] = {"recall": mean, "low": low, "high": high}
-        report["systems"][name] = line
-        print(f"{name:26}" + "".join(
-            f"  {b} chars: {v['recall']:.3f} [{v['low']:.3f}, {v['high']:.3f}]"
-            for b, v in line.items()
-        ))  # fmt: skip
+    report |= summarise(scores, groups)
     if args.out:
         args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_text(json.dumps(report, indent=1) + "\n")
-        per_question = {n: {b: [round(x, 4) for x in v] for b, v in r.items()}
-                        for n, r in scores.items()}  # fmt: skip
+        rows = {
+            name: {b: [round(x, 4) for x in values] for b, values in row.items()}
+            for name, row in scores.items()
+        }
         args.out.with_suffix(".questions.json").write_text(
-            json.dumps({"id": [q.id for q in questions], "paper": groups, **per_question})
+            json.dumps({"id": [q.id for q in questions], "paper": groups, "recall": rows})
         )
+
+
+def summarise(scores: dict, groups: list[str]) -> dict:
+    """Mean recall of every system, and its gain over the first one, question by question."""
+    systems: dict[str, dict] = {}
+    first = next(iter(scores))
+    for name, row in scores.items():
+        systems[name] = {}
+        for budget, values in row.items():
+            gains = [x - y for x, y in zip(values, scores[first][budget], strict=True)]
+            systems[name][budget] = {
+                "recall": mean_and_interval(values, groups),
+                "gain": mean_and_interval(gains, groups),
+            }
+        print(
+            f"{name:24}"
+            + "".join(
+                f"  {budget} chars: {_show(v['recall'])}, gain {_show(v['gain'])}"
+                for budget, v in systems[name].items()
+            )
+        )
+    return {"compared_with": first, "systems": systems}
+
+
+def mean_and_interval(values: list[float], groups: list[str]) -> list[float]:
+    return [round(float(x), 4) for x in (sum(values) / len(values), *interval(values, groups))]
+
+
+def _show(numbers: list[float]) -> str:
+    return "{:.3f} [{:.3f}, {:.3f}]".format(*numbers)
 
 
 if __name__ == "__main__":

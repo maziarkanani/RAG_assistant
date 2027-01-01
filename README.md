@@ -1,187 +1,116 @@
-# 📘 Research RAG Assistant
+# RAG assistant
 
-*A retrieval-augmented language model for academic question-answering.*
+Ask questions about a folder of research papers and get short answers that name the paper, the section and the page they come from. If the papers don't answer the question, it says so.
 
-This project builds a small research assistant that can read a collection of academic papers and answer questions about them. It uses a classic RAG pipeline: the documents are split into meaningful chunks, embedded into a vector store, and retrieved on demand to ground the model’s answers.
-
-The goal is simple: give an LLM access to your papers so it can answer domain-specific questions more reliably.
-
----
-
-## 🧠 What This Project Does
-
-* Loads PDFs (papers, theses, reports) and breaks them into clean text chunks.
-* Creates embeddings and stores them in a local vector database (Chroma).
-* Retrieves the most relevant pieces of text for each query.
-* Sends both the question and retrieved context to a language model.
-* Returns grounded answers instead of hallucinations.
-* Includes a minimal Streamlit interface for interaction.
-
-You can drop any set of research papers into the `data/` folder and instantly query them.
-
----
-
-## 🏗️ Project Structure
-
-```
-rag_assistant/
-│
-├── data/                     # PDFs go here
-├── chroma_store/             # Vector database (created after embedding)
-│
-├── src/
-│   ├── ingest.py             # Load PDFs and chunk text
-│   ├── embed.py              # Build embeddings + vector DB
-│   ├── retrieve.py           # RAG pipeline: retrieve + answer
-│   └── app.py                # Streamlit interface
-│
-├── requirements.txt
-└── README.md
+```console
+$ rag index data
+$ rag ask "..."
 ```
 
----
+Each question goes through two searches, one by meaning and one by words. A reranking model then reads the best 20 passages, and a language model writes the answer from those that fit. The embedding model, the reranker and the index run on your own machine. The language model can too.
 
-## 🛠️ Installation
+On 309 questions about 100 test papers from [QASPER](https://arxiv.org/abs/2105.03011), this brings 86% of the evidence that human annotators marked in front of the language model. The first version of this project, with 1,000-character pieces, vector search and the top three results, brought 62%. Part of that gap comes from passing twice as much text. With the same amount of text the two stand at 86% and 78%, or at 70% and 62% with half as much.
 
-Clone the repository:
+## Install
+
+Python 3.10 or newer.
 
 ```bash
-git clone <your-repo-url>
-cd rag_assistant
+git clone https://github.com/maziarkanani/RAG_assistant
+cd RAG_assistant
+pip install -e ".[app]"
 ```
 
-Install dependencies:
+The first run downloads two models from Hugging Face, [Qwen3-Embedding-0.6B](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B) and [Qwen3-Reranker-0.6B](https://huggingface.co/Qwen/Qwen3-Reranker-0.6B), about 1.2 GB each. They work on a laptop CPU and are a good deal faster on a GPU or Apple silicon.
+
+Answers need a language model behind an OpenAI-style API. With [Ollama](https://ollama.com/library/qwen3.5) nothing leaves your machine:
 
 ```bash
-pip install -r requirements.txt
+ollama pull qwen3.5:4b
+export RAG_LLM_BASE_URL=http://localhost:11434/v1
+export RAG_LLM_MODEL=qwen3.5:4b
 ```
 
-Add your OpenAI key:
+With OpenAI, set `OPENAI_API_KEY`, and `RAG_LLM_MODEL` if you want another model than `gpt-6-luna`. The question and the chosen passages are then sent to OpenAI.
 
-```
-export OPENAI_API_KEY="your_key_here"
-```
-
-(You can also use a `.env` file if you prefer.)
-
----
-
-## 📥 Step 1 — Add Your PDFs
-
-Place any research PDFs you want to query inside:
-
-```
-data/
-```
-
-That’s it. The pipeline will handle the rest.
-
----
-
-## 🔧 Step 2 — Build the Vector Database
-
-Run:
+## Use
 
 ```bash
-python src/embed.py
+rag index data                     # PDF, Markdown or text; run it again after changes
+rag papers                         # what is in the index
+rag ask "Which datasets were used?" --paper "waggle"
+rag search "bootstrap resampling"  # passages only, no language model
+streamlit run src/rag_assistant/webapp.py
 ```
 
-This will:
-
-* Load your PDFs
-* Split them into overlapping chunks
-* Create embeddings
-* Write everything to `chroma_store/`
-
-You do this once unless you change the documents.
-
----
-
-## 🔍 Step 3 — Ask Questions
-
-At the command line:
-
-```bash
-python src/retrieve.py
-```
-
-Or inside Python:
+`--paper` limits the search to papers with that text in the title or file name, and `--json` prints an answer with its sources for use in other programs. From Python:
 
 ```python
-from retrieve import ask_question
+from rag_assistant import Assistant
 
-print(ask_question("What are common methods for fine-tuning transformer models?"))
+assistant = Assistant()
+assistant.add("data")
+answer = assistant.ask("Which datasets were used?")
+print(answer.text)
+for number, passage in answer.sources:
+    print(number, passage.paper, passage.section, passage.pages)
 ```
 
-The assistant will answer using only the information it retrieved from your papers.
+Settings are environment variables, listed with their defaults in [config.py](src/rag_assistant/config.py). `RAG_EMBEDDING_MODEL=openai:text-embedding-3-small` goes back to OpenAI's embeddings, and an empty `RAG_RERANKER_MODEL` turns the reranker off.
 
----
+## How it works
 
-## 💬 Streamlit Interface (Optional UI)
+[documents.py](src/rag_assistant/documents.py) reads a PDF line by line and uses type size and position to find the title and the section headings. It also drops running headers, rejoins words split at line ends and joins sentences that continue in the next column. Scanned papers need OCR first.
 
-Run the simple UI:
+[chunking.py](src/rag_assistant/chunking.py) packs paragraphs into passages of up to 180 words that never cross a section boundary. Every passage is indexed with the title and section in front of it, so that "We used three of them" can still be found by what it is about. The reference list is left out.
+
+[index.py](src/rag_assistant/index.py) keeps everything in one SQLite file: passages, vectors and a full-text table for BM25. Vector search is exact. A folder of papers is small enough that a vector database would add a dependency and little else.
+
+[retrieval.py](src/rag_assistant/retrieval.py) merges the two rankings with [reciprocal rank fusion](https://doi.org/10.1145/1571941.1572114) and has the reranker score the top 20.
+
+[answering.py](src/rag_assistant/answering.py) asks for an answer with numbered citations and then checks it without a second model. Citations to passages that don't exist are removed. Sentences without a citation are flagged, and so are figures that appear in none of the passages their sentence cites. Whether a passage really supports the sentence is still for the reader to judge, which is why the sources are printed.
+
+With `RAG_FOLLOWUPS=2` the language model may ask for up to two more searches before it answers. This is off by default because I have not measured that it helps.
+
+## Evaluation
+
+### Does the evidence get through?
+
+QASPER's questions were written by people who had seen only the title and abstract of a paper, and other annotators marked the paragraphs that answer them. The score is the share of that marked text, in characters, among the first 3,000 or 6,000 characters of search results. Three pieces of 1,000 characters is what the first version passed on; the current default is 6,000. Square brackets are 95% intervals from resampling papers.
+
+| | 3,000 characters | 6,000 characters |
+|---|---|---|
+| First version: 1,000-character pieces, vectors | 0.624 [0.566, 0.678] | 0.783 [0.738, 0.826] |
+| Passages cut along sections, vectors | 0.605 [0.553, 0.657] | 0.765 [0.719, 0.809] |
+| + title and section in front | 0.627 [0.578, 0.675] | 0.793 [0.752, 0.833] |
+| + BM25 and rank fusion | 0.642 [0.592, 0.692] | 0.828 [0.790, 0.864] |
+| + reranker (default) | **0.705** [0.661, 0.747] | **0.861** [0.826, 0.894] |
+
+Compared question by question, the default gains 0.081 [0.038, 0.126] and 0.077 [0.041, 0.117] over the first version. The reranker does the most at 3,000 characters and adds 0.032 [0.001, 0.066] at 6,000, where the title and section in front of each passage account for more. Cutting along sections does nothing for this score by itself. BM25 alone is worse than vectors, and it only pays off in the fusion.
+
+All rows use the same embedding model, so the first row is the old method with a newer model than the one it came with. Only text counts, since tables and figures are not in QASPER's paragraphs. [Mangla (2026)](https://arxiv.org/abs/2603.23533) found a larger effect of the same reranker on QASPER, from 42.7 to 54.5 with a stricter score and the top 30 passages. In that study, prefixes made of section paths had no detectable effect.
+
+The settings are first guesses. On 40 development papers, passages of 120, 180 and 260 words came out within 0.05 of each other, well inside the noise, and I kept 180.
+
+<!-- SCIFACT -->
+
+<!-- ANSWERS -->
+
+### Running it
 
 ```bash
-streamlit run src/app.py
+pip install -e ".[dev]"
+pytest
+python -m evaluation.retrieval --split test --papers 100
+python -m evaluation.scifact
+python -m evaluation.answers --split test --papers 100 --questions 60   # needs a language model
 ```
 
-You’ll see a small web page where you can type questions and view answers.
+The data is downloaded on first use. On a CPU with bfloat16 support, `RAG_DTYPE=bfloat16` made the models about four times faster on the machine used here. The numbers above were computed that way, and the scores of every question are in [evaluation/results](evaluation/results).
 
----
+## Limits
 
-## 🧪 How It Works (Short Explanation)
-
-1. **Chunking**
-   Academic PDFs often contain long paragraphs. We split them into overlapping 1000-character chunks so retrieval works well.
-
-2. **Embedding**
-   Each chunk is turned into a high-dimensional vector using an embedding model.
-
-3. **Vector Store (Chroma)**
-   All vectors are stored locally and indexed for fast retrieval.
-
-4. **Retrieval**
-   For any question, the top-k similar chunks are selected.
-
-5. **Generation**
-   These chunks, along with the question, are passed to the LLM to produce an answer that is grounded in your documents.
-
----
-
-## 📊 Example Query
-
-**Question:**
-“What are the major challenges in applying LLMs in low-resource domains?”
-
-**Answer (shortened):**
-Models often require high-quality supervised data, which low-resource domains lack. This affects fine-tuning, evaluation, and the reliability of generated text. Approaches such as instruction tuning, retrieval augmentation, and domain-adaptive pretraining are commonly proposed in the literature.
-
-*(The exact answer depends on the documents you provide.)*
-
----
-
-## 📎 Notes for Reviewers / Recruiters
-
-This project demonstrates:
-
-* Document processing
-* Embedding models and retrieval
-* LLM integration
-* Use of LangChain and Chroma
-* Basic UI deployment
-* Clear, reproducible code design
-* Research-oriented workflow (chunking → retrieval → evaluation)
-
----
-
-## 📌 Future Work
-
-* Add evaluation (retrieval accuracy, recall@k).
-* Experiment with different embedding models.
-* Add metadata filters (author, year, topic).
-* Deploy to Hugging Face Spaces.
-* Build an automatic summarization mode.
-
----
-
-If you want, I can now prepare a **GitHub Repository Description**, **short tagline**, or **CV bullet point** that describes this project concisely and professionally.
+- Tables come through as loose text, and figures not at all. In QASPER, about one in twelve pieces of marked evidence is a table or figure.
+- The title and headings are guessed from the layout. Papers that set headings in the size and weight of the body text end up with very long sections, and the line in front of their passages says less.
+- QASPER contains only papers on language processing, and its text is clean. Errors from PDF extraction are not part of these numbers.
+- All questions in the first test are asked about one known paper. Questions that need several papers are not covered.
