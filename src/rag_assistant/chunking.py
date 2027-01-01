@@ -31,7 +31,7 @@ def chunk_document(document: Document, max_words: int = 180) -> list[Chunk]:
     chunks: list[Chunk] = []
     parts: list[str] = []
     words = 0
-    section, first_page, last_page = "", 1, 1
+    section, first_page, last_page = "", 0, 0
 
     def flush():
         nonlocal words

@@ -30,7 +30,7 @@ DOT_LEADERS = re.compile(r"(?:\. ?){4,}\s*\d*$")
 class Paragraph:
     text: str
     section: str = ""
-    page: int = 1
+    page: int = 0  # 0 for formats without pages
 
 
 @dataclass

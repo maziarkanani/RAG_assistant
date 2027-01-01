@@ -32,13 +32,6 @@ LANGCHAIN_PROMPT = (
     "If you don't know the answer, just say that you don't know, don't try to make up an "
     "answer.\n----------------\n{context}"
 )
-REFUSAL = re.compile(
-    r"(don't|do not|doesn't|does not|cannot|can't) (know|mention|specify|provide|contain|state|"
-    r"say|answer|determine|explicitly|include|find)|not (specified|mentioned|provided|stated|"
-    r"explicitly|contain|available)|no (mention|information)",
-    re.IGNORECASE,
-)
-
 SYSTEMS = ["original", "original-prompted", "current", "followups"]
 
 
@@ -65,7 +58,7 @@ class Original:
         ).strip()
         return {
             "answer": reply,
-            "refused": bool(REFUSAL.search(reply)),
+            "refused": False,
             "context": [p.text for p in passages],
         }
 
@@ -97,7 +90,11 @@ def record(answer) -> dict:
 
 
 def grade(question: data.Question, result: dict) -> dict:
-    """Scores for one answer. A refusal counts as the answer 'Unanswerable'."""
+    """Scores for one answer. NOT FOUND counts as the answer 'Unanswerable'.
+
+    The first version had no fixed way of saying that it found nothing, so its refusals
+    are scored as the text they are.
+    """
     text = "Unanswerable" if result["refused"] else strip_citations(result["answer"])
     scores = {
         "f1": max(answer_f1(text, reference) for reference in question.answers),
@@ -181,6 +178,7 @@ def summarise(questions, done, systems) -> dict:
     for name in systems:
         graded = [(q, grade(q, done[name, q.id])) for q in questions]
         metrics = {
+            "words": [(q, len(done[name, q.id]["answer"].split())) for q in questions],
             "answer_f1": [(q, g["f1"]) for q, g in graded],
             "answer_f1_answerable": [(q, g["f1"]) for q, g in graded if not q.unanswerable],
             "refused_unanswerable": [(q, g["refused"]) for q, g in graded if q.unanswerable],

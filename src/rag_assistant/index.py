@@ -48,10 +48,12 @@ class Passage:
         return heading(self.paper, self.section)
 
     @property
-    def pages(self) -> str:
+    def source(self) -> str:
+        if not self.first_page:
+            return self.heading
         if self.first_page == self.last_page:
-            return f"p. {self.first_page}"
-        return f"pp. {self.first_page}-{self.last_page}"
+            return f"{self.heading}, p. {self.first_page}"
+        return f"{self.heading}, pp. {self.first_page}-{self.last_page}"
 
 
 @dataclass(frozen=True)

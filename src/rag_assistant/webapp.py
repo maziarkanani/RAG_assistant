@@ -47,5 +47,5 @@ if question:
         for warning in answer.warnings:
             st.warning(warning)
         for number, passage in answer.sources:
-            with st.expander(f"[{number}] {passage.heading}, {passage.pages}"):
+            with st.expander(f"[{number}] {passage.source}"):
                 st.write(passage.text)

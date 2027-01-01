@@ -69,7 +69,7 @@ def ask(
         return
     typer.echo(answer.text + "\n")
     for number, passage in answer.sources:
-        typer.echo(f"[{number}] {passage.heading}, {passage.pages}")
+        typer.echo(f"[{number}] {passage.source}")
     for warning in answer.warnings:
         typer.secho(f"Check: {warning}", fg="yellow")
 
@@ -84,7 +84,7 @@ def search(query: str, paper: PaperName = None, index: IndexPath = None, limit: 
         typer.echo(str(error), err=True)
         raise typer.Exit(1) from None
     for passage in passages:
-        typer.secho(f"{passage.score:.3f}  {passage.heading}, {passage.pages}", bold=True)
+        typer.secho(f"{passage.score:.3f}  {passage.source}", bold=True)
         typer.echo(passage.text + "\n")
 
 

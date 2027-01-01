@@ -11,7 +11,7 @@ from pathlib import Path
 
 from rag_assistant.config import Settings
 from rag_assistant.models import make_embedder, make_reranker
-from rag_assistant.retrieval import Retriever, fuse
+from rag_assistant.retrieval import Retriever, fit, fuse
 
 from . import data
 from .metrics import evidence_recall, interval
@@ -61,10 +61,19 @@ def main():
     groups = [q.paper for q in questions]
 
     scores: dict[str, dict[int, list[float]]] = {}
+    # What each version really hands over: the first one its top three pieces, the current
+    # one as many whole passages as fit.
+    as_used: dict[str, list[tuple[float, int]]] = {}
     for style in args.styles:
         index = build_index(documents, embedder, style, args.chunk_words)
         rerank = reranker if style == "sections" else None
         for question, found in rankings(index, embedder, rerank, questions, top=args.rerank_top):
+            if style == "original":
+                given = [p.text for p in found["vectors"][:3]]
+                as_used.setdefault("first version", []).append(hand_over(question, given))
+            elif "reranked" in found:
+                given = [p.text for p in fit(found["reranked"], settings.context_chars)]
+                as_used.setdefault("current", []).append(hand_over(question, given))
             for name, passages in found.items():
                 texts = [p.text for p in passages]
                 row = scores.setdefault(f"{style}/{name}", {b: [] for b in BUDGETS})
@@ -73,6 +82,14 @@ def main():
 
     report = {"split": args.split, "papers": len(documents), "questions": len(questions)}
     report |= summarise(scores, groups)
+    report["as_used"] = {
+        name: {
+            "recall": mean_and_interval([recall for recall, _ in pairs], groups),
+            "characters": round(sum(size for _, size in pairs) / len(pairs)),
+        }
+        for name, pairs in as_used.items()
+    }
+    print("as used:", report["as_used"])
     if args.out:
         args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_text(json.dumps(report, indent=1) + "\n")
@@ -83,6 +100,11 @@ def main():
         args.out.with_suffix(".questions.json").write_text(
             json.dumps({"id": [q.id for q in questions], "paper": groups, "recall": rows})
         )
+
+
+def hand_over(question, texts: list[str]) -> tuple[float, int]:
+    size = sum(map(len, texts))
+    return evidence_recall(question.evidence, texts, size), size
 
 
 def summarise(scores: dict, groups: list[str]) -> dict:

@@ -39,7 +39,9 @@ def main():
     retriever = Retriever(index, embedder, reranker, settings.candidates, args.rerank_top)
 
     scores: dict[str, list[tuple[float, float]]] = {}
-    for claim, relevant in claims:
+    for count, (claim, relevant) in enumerate(claims, 1):
+        if count % 25 == 0:
+            print(f"{count}/{len(claims)}", flush=True)
         vector = embedder.embed_query(claim)
         dense = [i for i, _ in index.search_vectors(vector, settings.candidates)]
         words = [i for i, _ in index.search_words(claim, settings.candidates)]

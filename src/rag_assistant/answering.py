@@ -46,7 +46,7 @@ class Answer:
 
 def build_messages(question: str, passages: list[Passage], may_search: bool = False) -> Messages:
     instructions = f"{INSTRUCTIONS}\n{FOLLOW_UP}" if may_search else INSTRUCTIONS
-    blocks = [f"[{n}] {p.heading} ({p.pages})\n{p.text}" for n, p in enumerate(passages, 1)]
+    blocks = [f"[{n}] {p.source}\n{p.text}" for n, p in enumerate(passages, 1)]
     return [
         {"role": "system", "content": instructions},
         {"role": "user", "content": "\n\n".join([*blocks, f"Question: {question}"])},

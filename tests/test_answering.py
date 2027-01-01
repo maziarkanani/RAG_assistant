@@ -20,7 +20,7 @@ def test_supported_answer_passes():
         "q", "They used 1200 songs [1]. Accuracy reached 81.5 percent. [2]", PASSAGES, []
     )
     assert answer.found and answer.cited == [1, 2] and answer.warnings == []
-    assert answer.sources[0][1].pages == "p. 3"
+    assert answer.sources[0][1].source == "Paper | Results, p. 3"
 
 
 def test_citation_to_a_missing_passage_is_removed():
