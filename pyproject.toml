@@ -1,0 +1,40 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "rag-assistant"
+version = "1.0.0"
+description = "Question answering over a folder of research papers, with page-level citations"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Maziar Kanani" }]
+dependencies = [
+    "numpy>=1.26",
+    "openai>=1.50",
+    "pdfminer.six>=20231228",
+    "sentence-transformers>=5.0",
+    "torch>=2.4",
+    "transformers>=4.51",
+    "typer>=0.12",
+]
+
+[project.optional-dependencies]
+app = ["streamlit>=1.38"]
+dev = ["langchain-text-splitters>=0.3", "pytest>=8", "reportlab>=4", "ruff>=0.6"]
+
+[project.scripts]
+rag = "rag_assistant.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/rag_assistant"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

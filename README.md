@@ -109,6 +109,7 @@ Or inside Python:
 
 ```python
 from retrieve import ask_question
+
 print(ask_question("What are common methods for fine-tuning transformer models?"))
 ```
 
