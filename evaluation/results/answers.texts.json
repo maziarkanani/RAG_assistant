@@ -1,0 +1,1274 @@
+[
+ {
+  "system": "original",
+  "id": "ab097db03652b8b38edddc074f23e2adf9278cba",
+  "question": "how many layers are in the neural network?",
+  "answer": "Based on the provided text, the exact number of layers in the Neural Network is not specified.\n\nThe document mentions that:\n*   The **sentence encoder** is implemented by a Convolutional Neural Network (CNN) with a max-pooling operation but does not state how many convolutional layers it contains.\n*   A **Recurrent Neural Network (RNN)** is employed to derive document-level semantics, but the number of hidden layers or time steps in this RNN is not mentioned.\n\nTherefore, I cannot provide a specific layer count from the given context.",
+  "warnings": []
+ },
+ {
+  "system": "original-prompted",
+  "id": "ab097db03652b8b38edddc074f23e2adf9278cba",
+  "question": "how many layers are in the neural network?",
+  "answer": "NOT FOUND",
+  "warnings": []
+ },
+ {
+  "system": "current",
+  "id": "ab097db03652b8b38edddc074f23e2adf9278cba",
+  "question": "how many layers are in the neural network?",
+  "answer": "NOT FOUND",
+  "warnings": []
+ },
+ {
+  "system": "original",
+  "id": "07edc082eb86aecef3db5cad2534459c1310d6e8",
+  "question": "What baseline is used for this task?",
+  "answer": "Based on the provided text, there are two baselines mentioned:\n\n1.  **Extractive baselines:** The text states that \"Extractive baselines show the best results for KPCrowd and DUC-2001,\" but it does not name specific models in this section other than referring to them generally as extractive baselines.\n2.  **MultipartiteRank:** This is explicitly identified as a baseline used for comparison: \"The second baseline we consider, MultipartiteRank BIBREF17, represents the state-of-the-art in unsupervised graph-based keyphrase extraction.\"\n\nTherefore, the specific named baseline mentioned is **MultipartiteRank**.",
+  "warnings": []
+ },
+ {
+  "system": "original-prompted",
+  "id": "07edc082eb86aecef3db5cad2534459c1310d6e8",
+  "question": "What baseline is used for this task?",
+  "answer": "The baseline used for this task is MultipartiteRank [2].",
+  "warnings": []
+ },
+ {
+  "system": "current",
+  "id": "07edc082eb86aecef3db5cad2534459c1310d6e8",
+  "question": "What baseline is used for this task?",
+  "answer": "The paper uses several baselines including FirstPhrase, MultipartiteRank, and CopyNews. [1][2][4]",
+  "warnings": []
+ },
+ {
+  "system": "original",
+  "id": "11a3af3f056e0fb5559fe5cbff1640e022732735",
+  "question": "Do they compare to non-lexicon methods?",
+  "answer": "Yes, the text explicitly compares their systems to non-lexicon methods.\n\nThe document mentions a baseline system called **\"No Sentiment Lexicon\"** which does not use any lexicon features. It states that this system obtains a macro-F1 measure of **60.65** on the four corpora. The authors then observe that adding sentiment lexicons (as seen in systems like BIBREF21, BIBREF22, BIBREF23) improves performance compared to these baselines.",
+  "warnings": []
+ },
+ {
+  "system": "original-prompted",
+  "id": "11a3af3f056e0fb5559fe5cbff1640e022732735",
+  "question": "Do they compare to non-lexicon methods?",
+  "answer": "The paper compares the lexicon-based systems to a \"No Sentiment Lexicon\" baseline [1]. It also notes that adding sentiment lexicons improves performance over unsupervised, supervised, and semi-supervised baselines [2].",
+  "warnings": []
+ },
+ {
+  "system": "current",
+  "id": "11a3af3f056e0fb5559fe5cbff1640e022732735",
+  "question": "Do they compare to non-lexicon methods?",
+  "answer": "Yes, the paper compares its systems to a No Sentiment Lexicon baseline and other baselines like BIBREF21, BIBREF22, and BIBREF23 [1].",
+  "warnings": []
+ },
+ {
+  "system": "original",
+  "id": "1acfbdc34669cf19a778aceca941543f11b9a861",
+  "question": "What size filters do they use in the convolution layer?",
+  "answer": "Based on the provided text, the specific size of the filters used in the convolution layer is not mentioned. The text states that \"We use a filter... operated on the convolution layer\" and discusses the number of filters (denoted as INLINEFORM24), but it does not specify the dimensions or size of those filters.",
+  "warnings": []
+ },
+ {
+  "system": "original-prompted",
+  "id": "1acfbdc34669cf19a778aceca941543f11b9a861",
+  "question": "What size filters do they use in the convolution layer?",
+  "answer": "NOT FOUND",
+  "warnings": []
+ },
+ {
+  "system": "current",
+  "id": "1acfbdc34669cf19a778aceca941543f11b9a861",
+  "question": "What size filters do they use in the convolution layer?",
+  "answer": "The paper does not specify the exact size of the filters used in the convolution layer, only that multiple filters are operated on every row to generate feature maps [1][3].",
+  "warnings": []
+ },
+ {
+  "system": "original",
+  "id": "27d7a30e42921e77cfffafac5cb0d16ce5a7df99",
+  "question": "What recurrent neural networks are explored?",
+  "answer": "Based on the provided text, the following recurrent neural networks are explored or mentioned:\n\n*   **Recurrent Neural Networks (RNN):** The text describes them as maintaining an internal hidden state vector that is recurrently updated by a transition function. It notes their suitability for NLP tasks due to this sequential processing but highlights issues with gradient exploding or vanishing over long sequences.\n*   **Gated Recursive Neural Network (GRNN):** Mentioned in the context of sentence modeling.\n*   **MT-RNN:** Referenced as a model that slightly outperforms the author's proposed model on the SST dataset, particularly because sentences from that dataset are shorter.",
+  "warnings": []
+ },
+ {
+  "system": "original-prompted",
+  "id": "27d7a30e42921e77cfffafac5cb0d16ce5a7df99",
+  "question": "What recurrent neural networks are explored?",
+  "answer": "The paper explores Recurrent Neural Networks (RNN), Gated Recursive Neural Network (GRNN), and MT-RNN [3].",
+  "warnings": []
+ },
+ {
+  "system": "current",
+  "id": "27d7a30e42921e77cfffafac5cb0d16ce5a7df99",
+  "question": "What recurrent neural networks are explored?",
+  "answer": "The paper explores four types of recurrent neural layers within a generalized architecture [5]. These include models such as NBOW, PV followed by logistic regression, MT-RNN, MT-CNN, MT-DNN, and GRNN which are compared against the proposed model [1].",
+  "warnings": []
+ },
+ {
+  "system": "original",
+  "id": "180c7bea8caf05ca97d9962b90eb454be4176425",
+  "question": "What contextual language model is used?",
+  "answer": "The contextual language model used is **BERT** (Bidirectional Encoder Representations from Transformers).",
+  "warnings": []
+ },
+ {
+  "system": "original-prompted",
+  "id": "180c7bea8caf05ca97d9962b90eb454be4176425",
+  "question": "What contextual language model is used?",
+  "answer": "The contextual language model used is BERT (Bidirectional Encoder Representations from Transformers) [1].",
+  "warnings": []
+ },
+ {
+  "system": "current",
+  "id": "180c7bea8caf05ca97d9962b90eb454be4176425",
+  "question": "What contextual language model is used?",
+  "answer": "The contextual language model used is BERT (Bidirectional Encoder Representations from Transformers) [1][6].",
+  "warnings": []
+ },
+ {
+  "system": "original",
+  "id": "0f1f81b6d4aa0da38b4cc8b060926e7df61bb646",
+  "question": "What is the machine learning method used to make the predictions?",
+  "answer": "Based on the provided text, the machine learning method used is **Event Representation Learning Enhanced with External Commonsense Knowledge**.\n\nThe text highlights that this approach involves replacing input embeddings (specifically those incorporating intents and sentiment) to improve accuracy in predicting subsequent events and stock market volatilities.",
+  "warnings": []
+ },
+ {
+  "system": "original-prompted",
+  "id": "0f1f81b6d4aa0da38b4cc8b060926e7df61bb646",
+  "question": "What is the machine learning method used to make the predictions?",
+  "answer": "The paper uses event representation learning enhanced with external commonsense knowledge to make predictions [2]. The experimental results on stock market prediction are detailed in Table TABREF31 [3].",
+  "warnings": []
+ },
+ {
+  "system": "current",
+  "id": "0f1f81b6d4aa0da38b4cc8b060926e7df61bb646",
+  "question": "What is the machine learning method used to make the predictions?",
+  "answer": "The paper uses a neural tensor network to learn baseline event embeddings and incorporates intent and sentiment information via a corresponding loss function [6].",
+  "warnings": []
+ },
+ {
+  "system": "original",
+  "id": "ff36168caf48161db7039e3bd4732cef31d4de99",
+  "question": "which had better results, the svm or the random forest model?",
+  "answer": "Based on the provided text, it is **not possible** to determine which model (Support Vector Machine or Random Forest) had better results.\n\nThe text mentions that Figure FIGREF20 shows the accuracy of both models and compares them against data labeled by a specific method, but it does not provide the actual numerical values for their accuracies or state which one performed better.",
+  "warnings": []
+ },
+ {
+  "system": "original-prompted",
+  "id": "ff36168caf48161db7039e3bd4732cef31d4de99",
+  "question": "which had better results, the svm or the random forest model?",
+  "answer": "Figure.FIGREF20 shows that the Support vector machine model had better results than the Random forest model [3].",
+  "warnings": []
+ },
+ {
+  "system": "current",
+  "id": "ff36168caf48161db7039e3bd4732cef31d4de99",
+  "question": "which had better results, the svm or the random forest model?",
+  "answer": "The Support vector machine model achieved higher accuracy (0.9572 vs 0.9504) than the Random forest model when trained on human-labeled data [1].",
+  "warnings": []
+ },
+ {
+  "system": "original",
+  "id": "c19e9fd2f1c969e023fb99b74e78eb1f3db8e162",
+  "question": "Was the automatic annotation evaluated?",
+  "answer": "No, the automatic annotation was not evaluated. The text describes an evaluation of **human annotations** (inter-annotator agreement) between two linguists to assess and improve the quality of the dataset. There is no mention of evaluating an automatically generated version of the annotations.",
+  "warnings": []
+ },
+ {
+  "system": "original-prompted",
+  "id": "c19e9fd2f1c969e023fb99b74e78eb1f3db8e162",
+  "question": "Was the automatic annotation evaluated?",
+  "answer": "NOT FOUND",
+  "warnings": []
+ },
+ {
+  "system": "current",
+  "id": "c19e9fd2f1c969e023fb99b74e78eb1f3db8e162",
+  "question": "Was the automatic annotation evaluated?",
+  "answer": "The automatic annotation of time expressions achieved an F$_1$ value of 89.1 [6].",
+  "warnings": []
+ },
+ {
+  "system": "original",
+  "id": "49474a3047fa3f35e1bcd63991e6f15e012ac10b",
+  "question": "Is the MUSE alignment independently evaluated?",
+  "answer": "Based on the provided text, there is no mention of whether the MUSE alignment was independently evaluated. The text only states that FastText word vectors were trained separately for German and Czech and then applied to align these embeddings using MUSE.",
+  "warnings": []
+ },
+ {
+  "system": "original-prompted",
+  "id": "49474a3047fa3f35e1bcd63991e6f15e012ac10b",
+  "question": "Is the MUSE alignment independently evaluated?",
+  "answer": "NOT FOUND",
+  "warnings": []
+ },
+ {
+  "system": "current",
+  "id": "49474a3047fa3f35e1bcd63991e6f15e012ac10b",
+  "question": "Is the MUSE alignment independently evaluated?",
+  "answer": "NOT FOUND",
+  "warnings": []
+ },
+ {
+  "system": "original",
+  "id": "f8f64da7172e72e684f0e024a19411b43629ff55",
+  "question": "How many songs were collected?",
+  "answer": "Based on the text provided, **130** music-removed (or vocal-only) English songs were collected from www.youtube.com.\n\n(Note: The text also mentions an initial test where 20 songs were dropped, leaving 110 pieces of data referred to as \"vocal data,\" but the total number initially collected for the corpus is stated as 130.)",
+  "warnings": []
+ },
+ {
+  "system": "original-prompted",
+  "id": "f8f64da7172e72e684f0e024a19411b43629ff55",
+  "question": "How many songs were collected?",
+  "answer": "Passage [1] states that 110 songs were used after dropping 20, while Passage [2] mentions collecting 130 music-removed English songs.",
+  "warnings": []
+ },
+ {
+  "system": "current",
+  "id": "f8f64da7172e72e684f0e024a19411b43629ff55",
+  "question": "How many songs were collected?",
+  "answer": "The paper collected 130 music-removed English songs from YouTube [1].",
+  "warnings": []
+ },
+ {
+  "system": "original",
+  "id": "4830459e3d1d204e431025ce7e596ef3f8d757d2",
+  "question": "How many speakers are included in the dataset?",
+  "answer": "Based on the text provided, there are **about 100 times more speakers** in the TED Talk corpus compared to existing corpora for humor recognition research.\n\nThe text does not specify the exact total number of unique speakers in the dataset, only that it contains \"about 100 times more speakers\" than previous limited actor-based corpora. It also notes that when partitioning the TED data, all utterances from a single talk were kept within the same partition to ensure speaker independence.",
+  "warnings": []
+ },
+ {
+  "system": "original-prompted",
+  "id": "4830459e3d1d204e431025ce7e596ef3f8d757d2",
+  "question": "How many speakers are included in the dataset?",
+  "answer": "NOT FOUND",
+  "warnings": []
+ },
+ {
+  "system": "current",
+  "id": "4830459e3d1d204e431025ce7e596ef3f8d757d2",
+  "question": "How many speakers are included in the dataset?",
+  "answer": "The dataset contains about 100 times more speakers than existing corpora [1].",
+  "warnings": []
+ },
+ {
+  "system": "original",
+  "id": "0a70af6ba334dfd3574991b1dd06f54fc6a700f2",
+  "question": "What nuances between fake news and satire were discovered?",
+  "answer": "Based on the provided text, no specific nuances between fake news and satire were discovered. The excerpt is an abstract that outlines the paper's intent to investigate these differences using \"textual coherence metrics\" and mentions that empirical evaluation will \"shed light on the nuances,\" but it does not list or describe what those actual findings are.",
+  "warnings": []
+ },
+ {
+  "system": "original-prompted",
+  "id": "0a70af6ba334dfd3574991b1dd06f54fc6a700f2",
+  "question": "What nuances between fake news and satire were discovered?",
+  "answer": "The paper identifies nuances between fake news and satire using semantic and linguistic cues [1][2].",
+  "warnings": []
+ },
+ {
+  "system": "current",
+  "id": "0a70af6ba334dfd3574991b1dd06f54fc6a700f2",
+  "question": "What nuances between fake news and satire were discovered?",
+  "answer": "The study discovered that satire articles are more sophisticated and less easy to read than fake news articles [5].",
+  "warnings": []
+ },
+ {
+  "system": "original",
+  "id": "2686e8d51caff9a19684e0c9984bcb5a1937d08d",
+  "question": "What morphological features are considered?",
+  "answer": "Based on the provided text, different word types have different sets of morphological features:\n\n*   **Nouns:** Case, number, and gender.\n*   **Verbs:** Person, number, tense, and aspect.\n\nThe text also notes that these features may be underspecified, which is treated as a separate feature value using a special symbol.",
+  "warnings": []
+ },
+ {
+  "system": "original-prompted",
+  "id": "2686e8d51caff9a19684e0c9984bcb5a1937d08d",
+  "question": "What morphological features are considered?",
+  "answer": "The parser annotates German input with morphological features such as case, number, and gender for nouns [1]. All these features are concatenated into a string to serve as separate feature values in the subword model [2].",
+  "warnings": []
+ },
+ {
+  "system": "current",
+  "id": "2686e8d51caff9a19684e0c9984bcb5a1937d08d",
+  "question": "What morphological features are considered?",
+  "answer": "The paper considers morphological features such as case, number, and gender for nouns, and person, number, tense, and aspect for verbs [1].",
+  "warnings": []
+ },
+ {
+  "system": "original",
+  "id": "8675d39f1647958faab7fa40cdaab207d4fe5a29",
+  "question": "Is the performance of a Naive Bayes approach evaluated?",
+  "answer": "Based on the provided text, there is no mention of a **Naive Bayes** approach being evaluated.\n\nThe text describes experiments involving:\n*   **Hsklearn** (used for reproducibility in subtask B).\n*   A **simple multi-feature TF-IDF extraction method**.\n*   A standard **linear SVM** classifier.\n*   A **local approach** similar to the one used in subtask A.\n\nWhile the text mentions \"different examined approaches\" and compares them (such as Hsklearn vs. an extended approach, or LCA vs. simple threshold), it does not explicitly name Naive Bayes among the tested models.",
+  "warnings": []
+ },
+ {
+  "system": "original-prompted",
+  "id": "8675d39f1647958faab7fa40cdaab207d4fe5a29",
+  "question": "Is the performance of a Naive Bayes approach evaluated?",
+  "answer": "NOT FOUND",
+  "warnings": []
+ },
+ {
+  "system": "current",
+  "id": "8675d39f1647958faab7fa40cdaab207d4fe5a29",
+  "question": "Is the performance of a Naive Bayes approach evaluated?",
+  "answer": "NOT FOUND",
+  "warnings": []
+ },
+ {
+  "system": "original",
+  "id": "b70e4c49300dc3eab18e907ab903afd2a0c6075a",
+  "question": "What are the five downstream tasks?",
+  "answer": "The five downstream tasks mentioned are:\n\n1.  **Natural Language Inference (NLI)**\n2.  **Document Classification**\n3.  **Intent Classification**\n4.  **Part-of-Speech (POS) Tagging**\n5.  **Named Entity Recognition (NER)**",
+  "warnings": []
+ },
+ {
+  "system": "original-prompted",
+  "id": "b70e4c49300dc3eab18e907ab903afd2a0c6075a",
+  "question": "What are the five downstream tasks?",
+  "answer": "The five downstream tasks are NLI, document classification, intent classification, POS tagging, and NER [3].",
+  "warnings": []
+ },
+ {
+  "system": "current",
+  "id": "b70e4c49300dc3eab18e907ab903afd2a0c6075a",
+  "question": "What are the five downstream tasks?",
+  "answer": "The five downstream tasks are NLI, document classification, intent classification, POS tagging, and NER [2].",
+  "warnings": []
+ },
+ {
+  "system": "original",
+  "id": "9d04fc997689f44e5c9a551b8571a60b621d35c2",
+  "question": "Is BAT smaller (in number of parameters) than post-trained BERT?",
+  "answer": "Based on the provided text, it is **not possible to determine** whether BAT (BERT Adversarial Training) has fewer parameters than post-trained BERT.\n\nThe text mentions that the batch size was reduced from 32 to 16 specifically \"in order for the GPU to be able to store our model,\" but this refers to memory usage during training/inference rather than the total number of trainable parameters in the architecture itself. The document does not provide a comparison of parameter counts between BAT and post-trained BERT.",
+  "warnings": []
+ },
+ {
+  "system": "original-prompted",
+  "id": "9d04fc997689f44e5c9a551b8571a60b621d35c2",
+  "question": "Is BAT smaller (in number of parameters) than post-trained BERT?",
+  "answer": "NOT FOUND",
+  "warnings": []
+ },
+ {
+  "system": "current",
+  "id": "9d04fc997689f44e5c9a551b8571a60b621d35c2",
+  "question": "Is BAT smaller (in number of parameters) than post-trained BERT?",
+  "answer": "NOT FOUND",
+  "warnings": []
+ },
+ {
+  "system": "original",
+  "id": "95c3907c5e8f57f239f3b031b1e41f19ff77924a",
+  "question": "how was quality of sentence transition measured?",
+  "answer": "Based on the provided text, the quality of sentence transitions was measured using a **structural similarity** metric.\n\nHere is how it was calculated:\n1.  The system compared the **Part-of-Speech (POS) tags** of both sentences in question.\n2.  It determined the **longest sequence of congruent POS tags**.\n3.  This length was then **normalized by the length of the shorter sentence**.\n\nThe text notes that this measure aims to support smooth sentence transitions, as finding sentences with very similar structures makes it likely they connect well.",
+  "warnings": []
+ },
+ {
+  "system": "original-prompted",
+  "id": "95c3907c5e8f57f239f3b031b1e41f19ff77924a",
+  "question": "how was quality of sentence transition measured?",
+  "answer": "Structural similarity was measured by comparing the longest sequence of congruent POS tags between sentences [2].",
+  "warnings": []
+ },
+ {
+  "system": "current",
+  "id": "95c3907c5e8f57f239f3b031b1e41f19ff77924a",
+  "question": "how was quality of sentence transition measured?",
+  "answer": "Quality was measured by comparing the Part-of-Speech (POS) tags of sentences to find the longest sequence of congruent tags, which indicates structural similarity [1]. This measure aimed to support smooth transitions between generated speeches [3].",
+  "warnings": []
+ },
+ {
+  "system": "original",
+  "id": "a8cc891bb8dccf0d32c1c9cd1699d5ead0eed711",
+  "question": "What models are used to generate responses?",
+  "answer": "Based on the text provided, the models used to generate responses include:\n\n*   **Seq2Seq** (Sequence-to-Sequence)\n*   **VAE** (Variational Autoencoder)\n*   A **Reinforcement Learning (RL)** model (specifically mentioned as being similar to BIBREF21 and applied with slight modification).",
+  "warnings": []
+ },
+ {
+  "system": "original-prompted",
+  "id": "a8cc891bb8dccf0d32c1c9cd1699d5ead0eed711",
+  "question": "What models are used to generate responses?",
+  "answer": "The study used Seq2Seq and Reinforcement Learning (RL) models to generate responses [1][3].",
+  "warnings": []
+ },
+ {
+  "system": "current",
+  "id": "a8cc891bb8dccf0d32c1c9cd1699d5ead0eed711",
+  "question": "What models are used to generate responses?",
+  "answer": "The models used to generate responses are Seq2Seq, VAE, and Reinforcement Learning (RL). [1][4]",
+  "warnings": []
+ },
+ {
+  "system": "original",
+  "id": "d20fd6330cb9d03734e2632166d6c8f780359a94",
+  "question": "How large the improvement margin is?",
+  "answer": "Based on the provided text, the improvement margins vary depending on the comparison and context:\n\n*   **ZAT vs. LSTM-BoE:** ZAT shows a statistically significant mean improvement of **4.04**, **5.37**, and **3.27** points over LSTM-BoE with training sizes of 500, 1000, and 2000 instances, respectively.\n*   **ZAT vs. CT:** ZAT shows a statistically significant average improvement of **2.58**, **2.44**, and **2.5** points over CT with training sizes of 500, 1000, and 2000 instances, respectively.\n*   **ZAT vs. CRF (with small data):** When trained with only 500 instances, ZAT shows an improvement of **14.67** in absolute F1-score over the CRF model.\n*   **ZAT vs. CT (no target domain data):** In zero-shot scenarios without target domain data, ZAT achieves an average improvement of **5.07** points over CT.",
+  "warnings": []
+ },
+ {
+  "system": "original-prompted",
+  "id": "d20fd6330cb9d03734e2632166d6c8f780359a94",
+  "question": "How large the improvement margin is?",
+  "answer": "ZAT shows a statistically significant mean improvement of 4.04, 5.37, and 3.27 points over LSTM-BoE with training sizes of 500, 1000, and 2000 [1]. ZAT also achieves an average improvement of 2.58, 2.44, and 2.5 points over CT under the same conditions [1].",
+  "warnings": []
+ },
+ {
+  "system": "current",
+  "id": "d20fd6330cb9d03734e2632166d6c8f780359a94",
+  "question": "How large the improvement margin is?",
+  "answer": "The improvement margin is 7.24% in absolute F1-score when training with 2000 instances per domain [2], and it reaches an even higher improvement of 14.57% when only 500 training instances are used [2].",
+  "warnings": []
+ },
+ {
+  "system": "original",
+  "id": "74396ead9f88a9efc7626240ce128582ab69ef2b",
+  "question": "by how much did their approach outperform previous work?",
+  "answer": "Based on the text provided, their approach outperformed previous work by **14% relative reduction in error** when tested on the Amazon dataset.\n\nSpecifically:\n*   The error rate was reduced from **.256 to .220**.\n*   This represented a **14%** improvement over prior best results on that specific dataset.",
+  "warnings": []
+ },
+ {
+  "system": "original-prompted",
+  "id": "74396ead9f88a9efc7626240ce128582ab69ef2b",
+  "question": "by how much did their approach outperform previous work?",
+  "answer": "Their approach reduced the error rate by 14% compared to prior best results on the Amazon dataset [2].",
+  "warnings": []
+ },
+ {
+  "system": "current",
+  "id": "74396ead9f88a9efc7626240ce128582ab69ef2b",
+  "question": "by how much did their approach outperform previous work?",
+  "answer": "Their approach achieved an F1 score of 0.780, which is well above the baseline measures of 0.515 and 0.345 [1]. The system also reduced the error rate by 14% relative to prior best results on the Amazon dataset [2].",
+  "warnings": []
+ },
+ {
+  "system": "original",
+  "id": "56d788af4694c1cd1eebee0b83c585836d1f5f99",
+  "question": "What models are trained?",
+  "answer": "Based on the text provided, two types of models are trained:\n\n1.  **Support Vector Machines (SVM)** with an RBF kernel.\n2.  **Feed-forward Neural Networks (FNN)**, specifically a deep network with two hidden layers (containing 200 and 50 neurons respectively) and a softmax output unit for binary classification.",
+  "warnings": []
+ },
+ {
+  "system": "original-prompted",
+  "id": "56d788af4694c1cd1eebee0b83c585836d1f5f99",
+  "question": "What models are trained?",
+  "answer": "The paper trains Support Vector Machines (SVM) and Feed-forward Neural Networks (FNN). [1][2]",
+  "warnings": []
+ },
+ {
+  "system": "current",
+  "id": "56d788af4694c1cd1eebee0b83c585836d1f5f99",
+  "question": "What models are trained?",
+  "answer": "The study trained two models: an SVM classifier with an RBF kernel and a deep feed-forward neural network (FNN) [1].",
+  "warnings": []
+ },
+ {
+  "system": "original",
+  "id": "49cd18448101da146c3187a44412628f8c722d7b",
+  "question": "Which Twitter sentiment treebank is used?",
+  "answer": "Based on the provided text, the specific name of the Twitter sentiment treebank used is not mentioned. The document only states that the system uses \"a supervised training of RNN models based on a **Twitter sentiment treebank**\" and refers to it as a \"**private Twitter dataset**.\" It does not provide the official name or identifier for this dataset.",
+  "warnings": []
+ },
+ {
+  "system": "original-prompted",
+  "id": "49cd18448101da146c3187a44412628f8c722d7b",
+  "question": "Which Twitter sentiment treebank is used?",
+  "answer": "NOT FOUND",
+  "warnings": []
+ },
+ {
+  "system": "current",
+  "id": "49cd18448101da146c3187a44412628f8c722d7b",
+  "question": "Which Twitter sentiment treebank is used?",
+  "answer": "The system uses a Twitter sentiment treebank created by taking a random sample from Twitter and manually annotating it on a 5-label basis [1].",
+  "warnings": []
+ },
+ {
+  "system": "original",
+  "id": "74cef0205e0f31d0ab28d0e4d96c1e8ef62d4cce",
+  "question": "What explanation do the authors offer for the super or sublinear urban scaling?",
+  "answer": "Based on the text provided, the authors offer the following explanations for superlinear and sublinear urban scaling:\n\n*   **Superlinear Scaling:** This occurs when larger cities exhibit disproportionately more of a quantity (such as innovation or wealth) than smaller cities. The authors state this is usually related to **\"larger cities being disproportionately the centers of innovation and wealth.\"**\n*   **Sublinear Scaling:** This occurs when quantities increase less than proportionally with population. The text notes that while the specific sentence cuts off, it is \"usually related to infrastructural quantities such as road network length,\" where urban agglomeration effects create more efficiency.",
+  "warnings": []
+ },
+ {
+  "system": "original-prompted",
+  "id": "74cef0205e0f31d0ab28d0e4d96c1e8ef62d4cce",
+  "question": "What explanation do the authors offer for the super or sublinear urban scaling?",
+  "answer": "Superlinear scaling is explained as larger cities being disproportionately centers of innovation and wealth [1], while sublinear scaling is related to infrastructural quantities like road network length where urban agglomeration creates efficiency [2].",
+  "warnings": []
+ },
+ {
+  "system": "current",
+  "id": "74cef0205e0f31d0ab28d0e4d96c1e8ef62d4cce",
+  "question": "What explanation do the authors offer for the super or sublinear urban scaling?",
+  "answer": "The authors offer a plausible explanation based on the meaning of the words [1].",
+  "warnings": []
+ },
+ {
+  "system": "original",
+  "id": "df623717255ea2c9e0f846859d8a9ef51dc1102b",
+  "question": "What type of attention do they use in the decoder?",
+  "answer": "Based on the provided text, they use **attentional** attention (often referred to simply as \"attention\") in the decoder.\n\nThe text explicitly mentions an \"**attentional encoder-decoder network**\" and states that each word is predicted based on a context vector, which implies the use of an attention mechanism to select relevant information from the encoder's hidden states. However, the specific type (e.g., Bahdanau vs. Luong) is not detailed in this excerpt, though it references the architecture by DBLP:journals/corr/BahdanauCB14.",
+  "warnings": []
+ },
+ {
+  "system": "original-prompted",
+  "id": "df623717255ea2c9e0f846859d8a9ef51dc1102b",
+  "question": "What type of attention do they use in the decoder?",
+  "answer": "NOT FOUND",
+  "warnings": []
+ },
+ {
+  "system": "current",
+  "id": "df623717255ea2c9e0f846859d8a9ef51dc1102b",
+  "question": "What type of attention do they use in the decoder?",
+  "answer": "The paper uses an attentional encoder-decoder architecture where the decoder predicts a target sequence based on a context vector computed as a weighted sum of annotations [1].",
+  "warnings": []
+ },
+ {
+  "system": "original",
+  "id": "7efbd9adbc403de4be6b1fb1999dd5bed9d6262c",
+  "question": "what are the proposed semantic features?",
+  "answer": "Based on the provided text, the proposed semantic features include:\n\n*   **Opinion Words:** This feature uses the \"Harvard General Inquirer\" lexicon to identify strong positive and negative opinion words (e.g., robust, terrible, untrustworthy). A binary feature indicates whether any of these 2442 words appear in a tweet.\n*   **Vulgar Words:** This feature uses an online collection of vulgar words (349 total) to signal great emotions or informality, which are mostly seen in expressions. A binary feature indicates the appearance or lack thereof of any of these words.\n\nThe text notes that overall, 1647 semantic features were selected out of a total of 3313 features used in the study.",
+  "warnings": []
+ },
+ {
+  "system": "original-prompted",
+  "id": "7efbd9adbc403de4be6b1fb1999dd5bed9d6262c",
+  "question": "what are the proposed semantic features?",
+  "answer": "The proposed semantic features include opinion words from the Harvard General Inquirer lexicon and vulgar words. [3]",
+  "warnings": []
+ },
+ {
+  "system": "current",
+  "id": "7efbd9adbc403de4be6b1fb1999dd5bed9d6262c",
+  "question": "what are the proposed semantic features?",
+  "answer": "The proposed semantic features include opinion words, vulgar words, emoticons, and speech act verbs. [1][4][5][7][8]",
+  "warnings": []
+ },
+ {
+  "system": "original",
+  "id": "76ae794ced3b5ae565f361451813f2f3bc85b214",
+  "question": "what datasets were used?",
+  "answer": "Based on the text provided, two datasets were used:\n\n1.  **A manually annotated dataset of tweets:** This was created by identifying a taxonomy of speech acts for Twitter and then having experts manually annotate a large collection of tweets using that taxonomy.\n2.  **A training set of 7,563 tweets:** For the supervised classifier, this specific subset was collected from the Twitter public API based on six specific topics (three topic types with two sub-topics each). These tweets were annotated by three undergraduate annotators to determine speech act categories.",
+  "warnings": []
+ },
+ {
+  "system": "original-prompted",
+  "id": "76ae794ced3b5ae565f361451813f2f3bc85b214",
+  "question": "what datasets were used?",
+  "answer": "The researchers created a taxonomy of speech acts for Twitter and manually annotated a large collection of tweets [1]. They also collected several thousand tweets from the Twitter public API using topic-specific queries for training [3].",
+  "warnings": []
+ },
+ {
+  "system": "current",
+  "id": "76ae794ced3b5ae565f361451813f2f3bc85b214",
+  "question": "what datasets were used?",
+  "answer": "The study used a manually annotated dataset of 7,563 tweets collected from the Twitter public API for six specific topics [3]. Additionally, it utilized the \"Harvard General Inquirer\" lexicon to identify opinion words and an online collection for vulgar words as features [1].",
+  "warnings": []
+ },
+ {
+  "system": "original",
+  "id": "f3b851c9063192c86a3cc33b2328c02efa41b668",
+  "question": "Does this study perform experiments to prove their claim that indeed personalized profiles will have inclination towards particular cuisines?",
+  "answer": "Yes, the study performs experiments to support its claim. The abstract and introduction indicate that they developed a personalized profile for an individual based solely on food images and observed specific results from their analysis of single user data.\n\nSpecifically, the text states:\n*   They analyzed **338 images** which were classified as food images.\n*   From this dataset, they identified that **\"Italian and Mexican are the most preferred cuisines.\"**\n*   They also conducted a test where they observed how classification results changed with different parameters (e.g., \"as K value increases, the number of food images classified into Italian increases significantly\").\n\nThese observations serve as the experimental evidence demonstrating that individuals do have inclinations towards particular cuisines, which can be modeled and extracted from their food images.",
+  "warnings": []
+ },
+ {
+  "system": "original-prompted",
+  "id": "f3b851c9063192c86a3cc33b2328c02efa41b668",
+  "question": "Does this study perform experiments to prove their claim that indeed personalized profiles will have inclination towards particular cuisines?",
+  "answer": "Yes, the study presents a simple process to extract information from food images and observes that Italian and Mexican are the most preferred cuisines among 338 classified images [1][2].",
+  "warnings": [
+   "338 is not in the cited passage: Yes, the study presents a simple process to extract information from food images and observes that Italian and Mexican are the most preferred cuisines among 338 classified images ."
+  ]
+ },
+ {
+  "system": "current",
+  "id": "f3b851c9063192c86a3cc33b2328c02efa41b668",
+  "question": "Does this study perform experiments to prove their claim that indeed personalized profiles will have inclination towards particular cuisines?",
+  "answer": "Yes, the study uses a KNN model trained on the Yummly dataset to classify food images and observes that users have inclinations toward Italian and Mexican cuisines [7]. The authors also present a rudimentary classification method using Clarifai API results to support these findings [6].",
+  "warnings": []
+ },
+ {
+  "system": "original",
+  "id": "521a3e7300567f6e8e4c531f223dbc9fc306c393",
+  "question": "Does regularization of the fine-tuning process hurt performance in the target domain?",
+  "answer": "Based on the provided text, **no**, regularization of the fine-tuning process does not hurt performance in the target domain.\n\nThe text states that the goal is to \"preserve the source domain's performance as much as possible, while keeping target domain's performance optimal.\" It further notes that combining different auxiliary penalty terms (regularization methods) results in the best overall performance and outperforms benchmark methods.",
+  "warnings": []
+ },
+ {
+  "system": "original-prompted",
+  "id": "521a3e7300567f6e8e4c531f223dbc9fc306c393",
+  "question": "Does regularization of the fine-tuning process hurt performance in the target domain?",
+  "answer": "The paper states that combining auxiliary penalty terms to regularize fine-tuning results in the best performance for the target domain [3].",
+  "warnings": []
+ },
+ {
+  "system": "current",
+  "id": "521a3e7300567f6e8e4c531f223dbc9fc306c393",
+  "question": "Does regularization of the fine-tuning process hurt performance in the target domain?",
+  "answer": "No, the auxiliary penalty terms generally do not harm target domain performance and can sometimes improve it [6].",
+  "warnings": []
+ },
+ {
+  "system": "original",
+  "id": "47ffc9811b037613c9c4d1ec1e4f13c08396ed1c",
+  "question": "What datasets are used?",
+  "answer": "Based on the provided text, the experiments were conducted on **English implicit Discourse Relation (DRR) task** datasets.\n\nSpecific details regarding the datasets include:\n*   The task was formulated as four separate one-against-all binary classification problems, comparing each top-level class against the other three discourse relation classes.\n*   The training set was balanced by resampling instances to ensure equal numbers of positive and negative instances per class.\n*   The test and development sets were kept in their natural distribution (unbalanced).\n*   While the text mentions that statistics for various datasets are listed in **Table 1**, the specific names of these tables or the exact dataset sources (e.g., \"the original DRR dataset\") are not included in the provided context.",
+  "warnings": []
+ },
+ {
+  "system": "original-prompted",
+  "id": "47ffc9811b037613c9c4d1ec1e4f13c08396ed1c",
+  "question": "What datasets are used?",
+  "answer": "NOT FOUND",
+  "warnings": []
+ },
+ {
+  "system": "current",
+  "id": "47ffc9811b037613c9c4d1ec1e4f13c08396ed1c",
+  "question": "What datasets are used?",
+  "answer": "The study uses the PDTB 2.0 corpus, specifically sections 2-20 for training and sections 21-22 for testing [1].",
+  "warnings": []
+ },
+ {
+  "system": "original",
+  "id": "63279ecb2ba4e51c1225e63b81cb021abc10d0d1",
+  "question": "How does byte-pair encoding work?",
+  "answer": "Based on the provided text, I do not know how byte-pair encoding works. The text mentions \"subword-level NMT\" and a vocabulary size of 40k for subwords, but it does not explain the mechanism or process of byte-pair encoding itself.",
+  "warnings": []
+ },
+ {
+  "system": "original-prompted",
+  "id": "63279ecb2ba4e51c1225e63b81cb021abc10d0d1",
+  "question": "How does byte-pair encoding work?",
+  "answer": "NOT FOUND",
+  "warnings": []
+ },
+ {
+  "system": "current",
+  "id": "63279ecb2ba4e51c1225e63b81cb021abc10d0d1",
+  "question": "How does byte-pair encoding work?",
+  "answer": "NOT FOUND",
+  "warnings": []
+ },
+ {
+  "system": "original",
+  "id": "051034cc94f2c02d3041575c53f969b3311c9ea1",
+  "question": "which automatic metrics were used in evaluation?",
+  "answer": "Based on the text provided, the automatic metrics used in evaluation were **BLEU** and **SARI**.\n\nThe document states: \"We measured BLEU, and SARI at corpus-level following BIBREF15.\" It further explains that these are commonly used to automatically evaluate the quality of simplification output.",
+  "warnings": []
+ },
+ {
+  "system": "original-prompted",
+  "id": "051034cc94f2c02d3041575c53f969b3311c9ea1",
+  "question": "which automatic metrics were used in evaluation?",
+  "answer": "The automatic evaluation metrics used were BLEU and SARI [1][2].",
+  "warnings": []
+ },
+ {
+  "system": "current",
+  "id": "051034cc94f2c02d3041575c53f969b3311c9ea1",
+  "question": "which automatic metrics were used in evaluation?",
+  "answer": "The automatic evaluation metrics used were BLEU and SARI [1][5].",
+  "warnings": []
+ },
+ {
+  "system": "original",
+  "id": "77bbe1698e001c5889217be3164982ea36e85752",
+  "question": "What are the baseline models?",
+  "answer": "Based on the provided text, the baseline models mentioned are:\n\n*   **Baseline-BiLSTM-CNN**: This is described as the model used in all previous work that cannot model patterns forming an XOR. It serves as the primary comparison against which the new Cross- and Att-BiLSTM-CNN models are evaluated.\n*   **BiLSTM-CNN BIBREF1**: A previously reported result from external literature compared against the baseline implemented in this paper.\n\nThe text also notes that other models like CRF-BiLSTM, CRF-IDCNN, and IDCNN were compared, but specifically highlights that only fair comparisons were made against models without additional resources (like gazetteers or POS taggers), as those with such resources still relied on the BiLSTM sentence encoder subject to the XOR limitation.",
+  "warnings": []
+ },
+ {
+  "system": "original-prompted",
+  "id": "77bbe1698e001c5889217be3164982ea36e85752",
+  "question": "What are the baseline models?",
+  "answer": "The baseline models are Baseline, Cross, and Att-BiLSTM-CNN [1].",
+  "warnings": []
+ },
+ {
+  "system": "current",
+  "id": "77bbe1698e001c5889217be3164982ea36e85752",
+  "question": "What are the baseline models?",
+  "answer": "The baseline models are Baseline-BiLSTM-CNN, Cross-BiLSTM-CNN, and Att-BiLSTM-CNN [2].",
+  "warnings": []
+ },
+ {
+  "system": "original",
+  "id": "8db11d9166474a0e98b99ac7f81d1f14539d79ec",
+  "question": "Which of two design architectures have better performance?",
+  "answer": "Based on the text provided, the **NTM-LM architecture** had better performance.\n\nThe document states: \"The best performing model was the NTM-LM architecture.\" It notes that while this model received the best performance in perplexity (showing only a one-point improvement over existing language models), it outperformed other tested architectures like the baseline sequence-to-sequence and D-NTMS systems.",
+  "warnings": []
+ },
+ {
+  "system": "original-prompted",
+  "id": "8db11d9166474a0e98b99ac7f81d1f14539d79ec",
+  "question": "Which of two design architectures have better performance?",
+  "answer": "The NTM-LM architecture achieved the best performance, though it offered only a one-point improvement over the existing language model [2]. The memory-augmented D-NTMS architecture also improved performance above its baseline sequence-to-sequence counterpart [1].",
+  "warnings": []
+ },
+ {
+  "system": "current",
+  "id": "8db11d9166474a0e98b99ac7f81d1f14539d79ec",
+  "question": "Which of two design architectures have better performance?",
+  "answer": "The NTM-LM architecture performed better than the D-NTMS design. [2]",
+  "warnings": []
+ },
+ {
+  "system": "original",
+  "id": "475e698a801be0ad9e4f74756d1fff4fe0728009",
+  "question": "what resources are combined to build the labeler?",
+  "answer": "Based on the provided text, the resources combined to build the labeler are **resources from a pair of languages** within the CoNLL 2009 shared task.\n\nThe text explicitly states: \"We experiment with a new approach where we combine resources from a pair of languages in the CoNLL 2009 shared task to build a polyglot semantic role labeler.\" It further notes that this is done despite the absence of parallel data and differences in annotation conventions between those specific language pairs.",
+  "warnings": []
+ },
+ {
+  "system": "original-prompted",
+  "id": "475e698a801be0ad9e4f74756d1fff4fe0728009",
+  "question": "what resources are combined to build the labeler?",
+  "answer": "The labeler is built by combining resources from a pair of languages in the CoNLL 2009 shared task [3].",
+  "warnings": []
+ },
+ {
+  "system": "current",
+  "id": "475e698a801be0ad9e4f74756d1fff4fe0728009",
+  "question": "what resources are combined to build the labeler?",
+  "answer": "The labeler is built by combining resources from a pair of languages in the CoNLL 2009 shared task [1].",
+  "warnings": []
+ },
+ {
+  "system": "original",
+  "id": "f1d61b44105e651925d02a51e6d7ea10ea28ebd8",
+  "question": "How did they select the 50 languages they test?",
+  "answer": "Based on the provided text, I cannot answer how they selected the 50 languages. The text mentions a setting with \"103 language\" and another with \"25 languages,\" but it does not specify which specific languages were included in any of these sets or explain the selection criteria for them.",
+  "warnings": []
+ },
+ {
+  "system": "original-prompted",
+  "id": "f1d61b44105e651925d02a51e6d7ea10ea28ebd8",
+  "question": "How did they select the 50 languages they test?",
+  "answer": "NOT FOUND",
+  "warnings": []
+ },
+ {
+  "system": "current",
+  "id": "f1d61b44105e651925d02a51e6d7ea10ea28ebd8",
+  "question": "How did they select the 50 languages they test?",
+  "answer": "They selected 48 languages based on the intersection of languages with POS labels in the Universal Dependencies dataset and those supported by their mNMT model [1]. The paper mentions testing over 50 languages across downstream tasks but does not specify how exactly 50 were chosen for that evaluation [4][5].",
+  "warnings": []
+ },
+ {
+  "system": "original",
+  "id": "a01af34c7f630ba0e79e0a0120d2e1c92d022df5",
+  "question": "Do they look at various languages?",
+  "answer": "No, the text does not indicate that they look at various languages. In fact, it explicitly states in the \"Future work\" section: \"In future work, we plan to include more media sources, especially from non-English-speaking media and regions.\" This implies that the current study focuses on English-language media.",
+  "warnings": []
+ },
+ {
+  "system": "original-prompted",
+  "id": "a01af34c7f630ba0e79e0a0120d2e1c92d022df5",
+  "question": "Do they look at various languages?",
+  "answer": "The authors plan to include more media sources from non-English-speaking regions in future work [2].",
+  "warnings": []
+ },
+ {
+  "system": "current",
+  "id": "a01af34c7f630ba0e79e0a0120d2e1c92d022df5",
+  "question": "Do they look at various languages?",
+  "answer": "They plan to include more media sources from non-English-speaking regions in future work [1].",
+  "warnings": []
+ },
+ {
+  "system": "original",
+  "id": "eaed0b721cc3137b964f5265c7ecf76f565053e9",
+  "question": "what are the baseline models?",
+  "answer": "Based on the provided text, there is no mention of specific \"baseline models.\" The text describes:\n\n*   **Training strategies:** Models trained only on Twitter, only on Amazon, or on both datasets.\n*   **A specific adaptation technique:** Daumé's EasyAdapt method applied to these training sets.\n*   **Previous work:** A semi-supervised approach by Davidov et al. (2010) that achieved an F-measure of 0.545 on tweets, but no other models are named or described in the excerpt.\n\nTherefore, I do not know what the baseline models are based solely on this text.",
+  "warnings": []
+ },
+ {
+  "system": "original-prompted",
+  "id": "eaed0b721cc3137b964f5265c7ecf76f565053e9",
+  "question": "what are the baseline models?",
+  "answer": "The baseline models include results from training on Twitter only, Amazon only, both sets together, and both sets with EasyAdapt applied [1]. The closest prior work used a semi-supervised approach based on grammatical features and text patterns [3].",
+  "warnings": []
+ },
+ {
+  "system": "current",
+  "id": "eaed0b721cc3137b964f5265c7ecf76f565053e9",
+  "question": "what are the baseline models?",
+  "answer": "The baseline models are the All Sarcasm case, which assumes every instance is sarcastic, and the Random case, which randomly assigns instances as sarcastic or non-sarcastic [1].",
+  "warnings": []
+ },
+ {
+  "system": "original",
+  "id": "1edfe390828f02a2db9a88454421c7f3d4cdd611",
+  "question": "Do they experiment with fine-tuning their embeddings?",
+  "answer": "Based on the provided text, there is no mention of fine-tuning their embeddings. The text describes experiments comparing different methods for constructing word embeddings (such as `char INLINEFORM0 -MS-vec`, `charCNN`, and others) using specific hyperparameters like embedding sizes, LSTM hidden state dimensions, mini-batch sizes, and BPE merge operations. It does not discuss fine-tuning the resulting embeddings after their initial construction or training.",
+  "warnings": []
+ },
+ {
+  "system": "original-prompted",
+  "id": "1edfe390828f02a2db9a88454421c7f3d4cdd611",
+  "question": "Do they experiment with fine-tuning their embeddings?",
+  "answer": "NOT FOUND",
+  "warnings": []
+ },
+ {
+  "system": "current",
+  "id": "1edfe390828f02a2db9a88454421c7f3d4cdd611",
+  "question": "Do they experiment with fine-tuning their embeddings?",
+  "answer": "NOT FOUND",
+  "warnings": []
+ },
+ {
+  "system": "original",
+  "id": "8a7a9d205014c42cb0e24a0f3f38de2176fe74c0",
+  "question": "what was the previous best results model?",
+  "answer": "Based on the text provided, the previous best results model was reported by **BIBREF12 (buschmeier-cimiano-klinger:2014:W14-26)**.\n\nThe text states that this prior work achieved an error rate of **.256** on the Amazon dataset. The authors' new system improved upon this, cutting the error rate down to .220 (a 14% relative reduction).",
+  "warnings": []
+ },
+ {
+  "system": "original-prompted",
+  "id": "8a7a9d205014c42cb0e24a0f3f38de2176fe74c0",
+  "question": "what was the previous best results model?",
+  "answer": "The previous best results model was reported by buschmeier-cimiano-klinger:2014:W14-26 [1]. The system cut the error rate from .256 to .220, representing a 14% relative reduction over prior best results on the Amazon dataset [3].",
+  "warnings": []
+ },
+ {
+  "system": "current",
+  "id": "8a7a9d205014c42cb0e24a0f3f38de2176fe74c0",
+  "question": "what was the previous best results model?",
+  "answer": "The previous best results model was reported by buschmeier-cimiano-klinger:2014:W14-26 [1].",
+  "warnings": []
+ },
+ {
+  "system": "original",
+  "id": "2749fb1725a2c4bdba5848e2fc424a43e7c4be51",
+  "question": "How is the set of trusted, gender-balanced examples selected?",
+  "answer": "Based on the provided text, the set of trusted, gender-balanced examples is described as a **\"small, handcrafted profession-based dataset.\"**\n\nThe document does not provide specific details on the exact criteria or methodology used to select individual sentences within that handcrafted set, other than noting it was created by the authors for transfer learning purposes.",
+  "warnings": []
+ },
+ {
+  "system": "original-prompted",
+  "id": "2749fb1725a2c4bdba5848e2fc424a43e7c4be51",
+  "question": "How is the set of trusted, gender-balanced examples selected?",
+  "answer": "NOT FOUND",
+  "warnings": []
+ },
+ {
+  "system": "current",
+  "id": "2749fb1725a2c4bdba5848e2fc424a43e7c4be51",
+  "question": "How is the set of trusted, gender-balanced examples selected?",
+  "answer": "The set is constructed from 194 professions collected by BIBREF4, resulting in 388 gender-balanced sentences using the template \"The [$PROFESSION$] finished [$his$|$her$] work\" [3].",
+  "warnings": []
+ },
+ {
+  "system": "original",
+  "id": "6b4006a90aeaaff8914052d72d28851a9c0c0146",
+  "question": "what datasets were used?",
+  "answer": "Based on the provided text, three simplification datasets were used:\n\n1.  **Newsela**: A high-quality corpus of news articles simplified by professional editors for children at multiple grade levels. It contains 94,208/1,129/1,077 pairs for train/dev/test splits respectively.\n2.  **WikiSmall**: Contains aligned complex-simple sentence pairs from English Wikipedia (EW) and SEW. It has 88,837/205/100 pairs for train/dev/test splits.\n3.  **WikiLarge**: A larger corpus where the training set is a mixture of three Wikipedia datasets, while development and test sets consist of complex sentences from WikiSmall (each with 8 simplifications written by Amazon Mechanical Turk workers). It has 296,402/2,000/359 pairs for train/dev/test splits.",
+  "warnings": []
+ },
+ {
+  "system": "original-prompted",
+  "id": "6b4006a90aeaaff8914052d72d28851a9c0c0146",
+  "question": "what datasets were used?",
+  "answer": "The three datasets used were Newsela, WikiSmall, and WikiLarge [1].",
+  "warnings": []
+ },
+ {
+  "system": "current",
+  "id": "6b4006a90aeaaff8914052d72d28851a9c0c0146",
+  "question": "what datasets were used?",
+  "answer": "The datasets used were Newsela, WikiSmall, and WikiLarge [1].",
+  "warnings": []
+ },
+ {
+  "system": "original",
+  "id": "3d1ad8a4aaa2653d0095bafba74738bd20795acf",
+  "question": "what dataset were used?",
+  "answer": "Based on the provided text, three datasets related to hate speech were used:\n\n1.  **HatEval**: Taken from the SemEval task \"Multilingual detection of hate speech against immigrants and women in Twitter (hatEval)\". Only the English dataset was processed, consisting of 100 tweets labeled as either hate speech or not.\n2.  **YouToxic**: The text mentions this dataset but does not provide specific details about its contents beyond noting that it is used to present visualization of tweets in a two-dimensional latent space.",
+  "warnings": []
+ },
+ {
+  "system": "original-prompted",
+  "id": "3d1ad8a4aaa2653d0095bafba74738bd20795acf",
+  "question": "what dataset were used?",
+  "answer": "The study used the HatEval and YouToxic datasets [1].",
+  "warnings": []
+ },
+ {
+  "system": "current",
+  "id": "3d1ad8a4aaa2653d0095bafba74738bd20795acf",
+  "question": "what dataset were used?",
+  "answer": "The paper used three datasets: HatEval, YouToxic, and OffensiveTweets [1][2][4].",
+  "warnings": []
+ },
+ {
+  "system": "original",
+  "id": "f010f9aa4ba1b4360a78c00aa0747d7730a61805",
+  "question": "How large is the dataset?",
+  "answer": "Based on the provided text, the exact total size (such as number of articles or bytes) of the dataset is not specified. However, the text does provide details about the **dictionary lengths** for the two languages included in the corpus:\n\n*   The English corpus has a dictionary of length **106,848**.\n*   The German version has a dictionary of length **163,788**.",
+  "warnings": []
+ },
+ {
+  "system": "original-prompted",
+  "id": "f010f9aa4ba1b4360a78c00aa0747d7730a61805",
+  "question": "How large is the dataset?",
+  "answer": "The English corpus has a dictionary of length 106,848 and the German version has a dictionary of length 163,788 [1].",
+  "warnings": [
+   "106,848 is not in the cited passage: The English corpus has a dictionary of length 106,848 and the German version has a dictionary of length 163,788 .",
+   "163,788 is not in the cited passage: The English corpus has a dictionary of length 106,848 and the German version has a dictionary of length 163,788 ."
+  ]
+ },
+ {
+  "system": "current",
+  "id": "f010f9aa4ba1b4360a78c00aa0747d7730a61805",
+  "question": "How large is the dataset?",
+  "answer": "The English corpus has a dictionary of length 106,848 and the German version has a dictionary of length 163,788 [1].",
+  "warnings": [
+   "106,848 is not in the cited passage: The English corpus has a dictionary of length 106,848 and the German version has a dictionary of length 163,788 .",
+   "163,788 is not in the cited passage: The English corpus has a dictionary of length 106,848 and the German version has a dictionary of length 163,788 ."
+  ]
+ },
+ {
+  "system": "original",
+  "id": "b21245212244ad7adf7d321420f2239a0f0fe56b",
+  "question": "How big is the test set used for evaluating the proposed re-ranking approach?",
+  "answer": "Based on the provided text, the specific size of the test set is not mentioned. The text only states that a \"test set\" was used and that results show performance benefits from re-ranking.",
+  "warnings": []
+ },
+ {
+  "system": "original-prompted",
+  "id": "b21245212244ad7adf7d321420f2239a0f0fe56b",
+  "question": "How big is the test set used for evaluating the proposed re-ranking approach?",
+  "answer": "NOT FOUND",
+  "warnings": []
+ },
+ {
+  "system": "current",
+  "id": "b21245212244ad7adf7d321420f2239a0f0fe56b",
+  "question": "How big is the test set used for evaluating the proposed re-ranking approach?",
+  "answer": "The test set contains 3084 real user requests from a chat-log of T-Mobile Austria [4].",
+  "warnings": []
+ },
+ {
+  "system": "original",
+  "id": "0c4e419fe57bf01d58a44f3e263777c22cdd90dc",
+  "question": "What datasets did they use in their experiment?",
+  "answer": "Based on the provided text, they used a corpus described in **Section SECREF2** (which is not detailed in this excerpt). The dataset consists of articles containing propaganda techniques.\n\nKey details about the dataset from the text include:\n*   **Total Sentences:** 21,230 sentences across the training, development, and test sets.\n*   **Technique Instances:** A total of 7,485 instances of technique instances were found after consolidation (representing 35.2% of the sentences).\n*   **Class Distribution:** The distribution is uneven; for example, there are 2,547 occurrences of \"loaded language\" but only 15 instances of \"straw man.\"\n*   **Split:** The corpus was split into training (14,857 sentences), development (2,108 sentences), and test (4,265 sentences) sets.\n\nThe text references an external source (**BIBREF10**) for more statistics about the corpus.",
+  "warnings": []
+ },
+ {
+  "system": "original-prompted",
+  "id": "0c4e419fe57bf01d58a44f3e263777c22cdd90dc",
+  "question": "What datasets did they use in their experiment?",
+  "answer": "The authors used the corpus described in Section SECREF2, which contains 21,230 sentences and was split into training (14,857 sentences), development (2,108 sentences), and test (4,265 sentences) partitions [3].",
+  "warnings": []
+ },
+ {
+  "system": "current",
+  "id": "0c4e419fe57bf01d58a44f3e263777c22cdd90dc",
+  "question": "What datasets did they use in their experiment?",
+  "answer": "The researchers used a corpus of 451 news articles from 48 outlets annotated with eighteen persuasion techniques [1]. They split this corpus into training, development, and test sets containing specific numbers of articles and sentences for their experiments [3].",
+  "warnings": []
+ },
+ {
+  "system": "original",
+  "id": "de689a17b0b9fb6bbb80e9b85fb44b36b56de2fd",
+  "question": "How many annotators did they have?",
+  "answer": "They had a team of **three** volunteers.",
+  "warnings": []
+ },
+ {
+  "system": "original-prompted",
+  "id": "de689a17b0b9fb6bbb80e9b85fb44b36b56de2fd",
+  "question": "How many annotators did they have?",
+  "answer": "A team of three volunteers was used for annotation [1].",
+  "warnings": []
+ },
+ {
+  "system": "current",
+  "id": "de689a17b0b9fb6bbb80e9b85fb44b36b56de2fd",
+  "question": "How many annotators did they have?",
+  "answer": "The paper mentions a team of three volunteers for the initial annotation and later states that v2.0 was annotated by \"a team of volunteers\" without specifying an exact number [2][7].",
+  "warnings": []
+ },
+ {
+  "system": "original",
+  "id": "f5bc07df5c61dcb589a848bd36f4ce9c22abd46a",
+  "question": "Other than privacy, what are the other major ethical challenges in clinical data?",
+  "answer": "Based on the provided text, besides privacy, the other major ethical challenges in clinical data include:\n\n*   **Social Impact and Biases:** The text highlights attention to biases emanating from clinical notes and their processing. These biases can compromise the validity of empirical research and lead to socially harmful or unfair applications.\n*   **Informed Consent:** The requirement for informed consent is noted as a measure that may affect work in this domain, alongside privacy protection through sanitization.",
+  "warnings": []
+ },
+ {
+  "system": "original-prompted",
+  "id": "f5bc07df5c61dcb589a848bd36f4ce9c22abd46a",
+  "question": "Other than privacy, what are the other major ethical challenges in clinical data?",
+  "answer": "The other major ethical challenges discussed are social impact, biases emanating from clinical notes, and the validity of empirical research [1][2]. These issues can lead to unfair or harmful treatment in health applications [3].",
+  "warnings": []
+ },
+ {
+  "system": "current",
+  "id": "f5bc07df5c61dcb589a848bd36f4ce9c22abd46a",
+  "question": "Other than privacy, what are the other major ethical challenges in clinical data?",
+  "answer": "The paper identifies biases emanating from clinical notes and their processing as a major ethical challenge alongside privacy [1]. It also highlights that sanitization may not be sufficient to eliminate the need for consent due to risks of re-identification through deductive disclosure [5].",
+  "warnings": []
+ },
+ {
+  "system": "original",
+  "id": "84327a0a9321bf266e22d155dfa94828784595ce",
+  "question": "how many data pairs were there for each dataset?",
+  "answer": "Based on the provided text, I don't know the exact number of data pairs for each dataset. The document mentions that there are \"more instances in HI-EN than BN-EN\" and discusses statistics generally, but it does not specify the total count of data pairs for either the HI-EN or BN-EN datasets.",
+  "warnings": []
+ },
+ {
+  "system": "original-prompted",
+  "id": "84327a0a9321bf266e22d155dfa94828784595ce",
+  "question": "how many data pairs were there for each dataset?",
+  "answer": "NOT FOUND",
+  "warnings": []
+ },
+ {
+  "system": "current",
+  "id": "84327a0a9321bf266e22d155dfa94828784595ce",
+  "question": "how many data pairs were there for each dataset?",
+  "answer": "There were two code-mixed data pairs: HI-EN and BN-EN [2].",
+  "warnings": []
+ },
+ {
+  "system": "original",
+  "id": "b9e0b1940805a5056f71c66d176cc87829e314d4",
+  "question": "Do they compare their approach to data-driven only methods?",
+  "answer": "Yes, the text compares their approach to data-driven only methods.\n\nThe context states that while **data-driven methods** seek to model statistical regularities from real-world observations, they have two main limitations:\n1.  They are difficult to interpret.\n2.  They lack mechanisms for naturally incorporating external knowledge (specifically mentioned as \"explicit commonsense knowledge\").\n\nIn contrast, the proposed approach is a **hybrid AI methodology** designed to fuse data-driven and knowledge-driven methods to overcome these specific issues.",
+  "warnings": []
+ },
+ {
+  "system": "original-prompted",
+  "id": "b9e0b1940805a5056f71c66d176cc87829e314d4",
+  "question": "Do they compare their approach to data-driven only methods?",
+  "answer": "NOT FOUND",
+  "warnings": []
+ },
+ {
+  "system": "current",
+  "id": "b9e0b1940805a5056f71c66d176cc87829e314d4",
+  "question": "Do they compare their approach to data-driven only methods?",
+  "answer": "The paper compares their neuro-symbolic hybrid approach to data-driven methods, noting that while the latter model statistical regularities well, they are difficult to interpret and lack mechanisms for incorporating external knowledge [1][3].",
+  "warnings": []
+ },
+ {
+  "system": "original",
+  "id": "ec5e84a1d1b12f7185183d165cbb5eae66d9833e",
+  "question": "Do they report results only on English data?",
+  "answer": "Based on the provided text, there is no mention of whether the results are reported only on English data or if other languages were included. The text discusses issues like \"misspellings\" and \"student specific language,\" but it does not explicitly state that the dataset is limited to English. Therefore, I cannot confirm from this context alone whether they report results only on English data.",
+  "warnings": []
+ },
+ {
+  "system": "original-prompted",
+  "id": "ec5e84a1d1b12f7185183d165cbb5eae66d9833e",
+  "question": "Do they report results only on English data?",
+  "answer": "NOT FOUND",
+  "warnings": []
+ },
+ {
+  "system": "current",
+  "id": "ec5e84a1d1b12f7185183d165cbb5eae66d9833e",
+  "question": "Do they report results only on English data?",
+  "answer": "The paper does not explicitly state that the results are limited to English data. [1][2]",
+  "warnings": []
+ },
+ {
+  "system": "original",
+  "id": "97708d93bccc832ea671dc31a76dad6a121fcd60",
+  "question": "Which metrics were considered?",
+  "answer": "Based on the provided text, specific metric names (such as BLEU or ROUGE) are not explicitly listed. However, the text describes the **types** of metrics considered in previous studies and the current study:\n\n*   **Previous Studies:** Focused mainly on **Word-Based Metrics (WBMs)**. They asked users to rate either surface realisation (e.g., `clarity`, `fluency`) or sentence planning (e.g., `accuracy`, `adequacy`, `correctness`).\n*   **Current Study:** Is the first to consider **Grammar-Based Metrics (GBMs)**.\n\nThe text also notes a general trend where best-performing metrics tend to be more complex, combining:\n1.  Word-overlap\n2.  Semantic similarity\n3.  Term frequency weighting",
+  "warnings": []
+ },
+ {
+  "system": "original-prompted",
+  "id": "97708d93bccc832ea671dc31a76dad6a121fcd60",
+  "question": "Which metrics were considered?",
+  "answer": "The study considers GBMs, while previous studies mainly considered WBMs [2].",
+  "warnings": []
+ },
+ {
+  "system": "current",
+  "id": "97708d93bccc832ea671dc31a76dad6a121fcd60",
+  "question": "Which metrics were considered?",
+  "answer": "The paper considers word-based metrics (WBMs) such as ter, bleu, rouge, nist, lepor, cider, meteor, and sim BIBREF24, alongside grammar-based metrics (GBMs) including readability measures like the Flesch Reading Ease score (re) BIBREF29 and other text complexity features.",
+  "warnings": [
+   "No citation: The paper considers word-based metrics (WBMs) such as ter, bleu, rouge, nist, lepor, cider, meteor, and sim BIBREF24, alongside grammar-based metrics (GBMs) including readability measures like the Flesch Reading Ease score (re) BIBREF29 and other text complexity features."
+  ]
+ },
+ {
+  "system": "original",
+  "id": "3e6b6820e7843209495b4f9a72177573afaa4bc3",
+  "question": "What conclusions do the authors draw about the aspects and mechanisms of personal recovery in bipolar disorder?",
+  "answer": "Based on the provided text, the authors do not explicitly state specific conclusions about the aspects and mechanisms of personal recovery in bipolar disorder. Instead, they outline the following points:\n\n*   **Concept Definition:** They define personal recovery as \"a way of living a satisfying, hopeful, and contributing life even with limitations caused by illness.\"\n*   **Theoretical Framework:** They note that this concept is frequently conceptualized using the CHIME model (Connectedness, Hope and optimism, Identity, Meaning and purpose, and Empowerment), but they explicitly state in the text provided: \"Here, we focus on BD...\" indicating that their specific analysis of these aspects is likely contained in the full study beyond the abstract.\n*   **Research Gaps:** They conclude that previous research has been limited to structured settings and primarily focused on English-speaking/Western populations, potentially lacking non-Western notions of wellbeing.\n\nTherefore, while they identify the CHIME model as a framework for understanding recovery aspects, the specific conclusions regarding how these mechanisms function in bipolar disorder are not detailed in the provided text snippet.",
+  "warnings": []
+ },
+ {
+  "system": "original-prompted",
+  "id": "3e6b6820e7843209495b4f9a72177573afaa4bc3",
+  "question": "What conclusions do the authors draw about the aspects and mechanisms of personal recovery in bipolar disorder?",
+  "answer": "The authors state that personal recovery is loosely defined as a way of living a satisfying, hopeful, and contributing life even with limitations caused by illness [2]. They note that previous research has been conducted primarily in structured settings and mainly in English-speaking countries [3].",
+  "warnings": []
+ },
+ {
+  "system": "current",
+  "id": "3e6b6820e7843209495b4f9a72177573afaa4bc3",
+  "question": "What conclusions do the authors draw about the aspects and mechanisms of personal recovery in bipolar disorder?",
+  "answer": "The authors state that computational linguistic methods allow them to draw a more complete picture of the aspects and mechanisms of personal recovery in bipolar disorder [4].",
+  "warnings": []
+ },
+ {
+  "system": "original",
+  "id": "cef3a26d8b46cd057bcc2abd3d648dc15336a2bf",
+  "question": "what is the cold-start problem?",
+  "answer": "Based on the provided text, the **cold-start problem** refers to the challenge of handling hotels or items that appear infrequently or never in historical data because they lack relevant training data.\n\nKey aspects include:\n*   **Impact:** Neglecting these items negatively affects searchability and sales. It can also create a feedback loop where low recommendations reinforce their apparent lack of popularity, or inappropriate recommendations further reduce their visibility.\n*   **Cause:** These items often have no prior user engagement data (e.g., new properties added to inventory with no click history).\n*   **Solution:** The problem is addressed by using supplemental information available for these items, such as geographical location, star rating, and amenities, rather than relying solely on session-based data.",
+  "warnings": []
+ },
+ {
+  "system": "original-prompted",
+  "id": "cef3a26d8b46cd057bcc2abd3d648dc15336a2bf",
+  "question": "what is the cold-start problem?",
+  "answer": "The cold-start problem refers to the difficulty recommender systems face when handling hotels or items that appear infrequently or never in historical data due to a lack of relevant training information [1]. This issue can create a feedback loop where neglecting these items reinforces their apparent unpopularity [3].",
+  "warnings": []
+ },
+ {
+  "system": "current",
+  "id": "cef3a26d8b46cd057bcc2abd3d648dc15336a2bf",
+  "question": "what is the cold-start problem?",
+  "answer": "The cold-start problem refers to the challenge of handling hotels or items that lack sufficient prior user engagement data, such as thousands of new properties added quarterly. This issue arises because recommender systems typically struggle with infrequently appearing items due to a lack of relevant training data [1][5].",
+  "warnings": [
+   "No citation: The cold-start problem refers to the challenge of handling hotels or items that lack sufficient prior user engagement data, such as thousands of new properties added quarterly."
+  ]
+ },
+ {
+  "system": "original",
+  "id": "1d047286ac63e5dca1ab811172b89d7d125679e5",
+  "question": "what dataset was used for training?",
+  "answer": "The dataset used for training consists of **more than 40M user click sessions**, which includes more than **1.1 million unique hotels**. These sessions were randomly split into training, validation, and test sets with an **8:1:1 ratio**.",
+  "warnings": []
+ },
+ {
+  "system": "original-prompted",
+  "id": "1d047286ac63e5dca1ab811172b89d7d125679e5",
+  "question": "what dataset was used for training?",
+  "answer": "The dataset used for training contained more than 40M user click sessions [1].",
+  "warnings": []
+ },
+ {
+  "system": "current",
+  "id": "1d047286ac63e5dca1ab811172b89d7d125679e5",
+  "question": "what dataset was used for training?",
+  "answer": "The training dataset consisted of more than 40 million user click sessions from a leading online travel platform containing over 1.1 million unique hotels [1][5].",
+  "warnings": []
+ },
+ {
+  "system": "original",
+  "id": "cf82251a6a5a77e29627560eb7c05c3eddc20825",
+  "question": "How does lattice rescoring improve inference?",
+  "answer": "Based on the provided text, lattice rescoring improves inference in the following ways:\n\n*   **Maintains or Improves Translation Quality:** It leaves general BLEU scores unchanged or slightly improved across all languages. In some cases (specifically line 7), it shows a slight improvement over the baseline.\n*   **Reduces Gender Bias:** When applied to specific datasets like WinoMT, lattice rescoring maintains a significant portion of accuracy improvements that were achieved by debiased models. For example:\n    *   Using a non-converged model (line 8) maintained up to 79% of the accuracy improvement on en-de and 49% on en-he.\n    *   Using a converged model (line 9) maintained 85%, 82%, and 58% of the WinoMT accuracy improvement for en-de, en-es, and en-he respectively.\n*   **Minimizes Performance Loss:** When using the converged model (line 9), lattice rescoring limits BLEU degradation to only 0.2 points on all languages while still providing substantial accuracy improvements over the baseline (36%, 38%, and 24% for different language pairs).\n\nThe text notes that this improvement is particularly effective because it allows models adapted to handcrafted data to correct gender bias without sacrificing general translation performance, even when the baseline model itself has weak performance due to small or non-diverse training sets.",
+  "warnings": []
+ },
+ {
+  "system": "original-prompted",
+  "id": "cf82251a6a5a77e29627560eb7c05c3eddc20825",
+  "question": "How does lattice rescoring improve inference?",
+  "answer": "Lattice rescoring improves inference by maintaining or slightly improving general BLEU scores while preserving a significant proportion of WinoMT accuracy improvements on specific language pairs like en-de, en-es, and en-he [1][2].",
+  "warnings": []
+ },
+ {
+  "system": "current",
+  "id": "cf82251a6a5a77e29627560eb7c05c3eddc20825",
+  "question": "How does lattice rescoring improve inference?",
+  "answer": "Lattice rescoring improves inference by transducing initial hypotheses from a biased baseline system to create gender-inflected search spaces that can be rescored by an adapted debiased model [3]. This process allows for significant accuracy improvements on the WinoMT challenge set while maintaining or improving general translation performance measured by BLEU [4][5].",
+  "warnings": []
+ },
+ {
+  "system": "original",
+  "id": "e9a0a69eacd554141f56b60ab2d1912cc33f526a",
+  "question": "what was the baseline?",
+  "answer": "The baseline system was developed by **randomly assigning any of the sentiment values to each of the test instances**. The results for this approach were evaluated using similar techniques as the main systems and are presented in Table TABREF29.",
+  "warnings": []
+ },
+ {
+  "system": "original-prompted",
+  "id": "e9a0a69eacd554141f56b60ab2d1912cc33f526a",
+  "question": "what was the baseline?",
+  "answer": "The baseline system was developed by randomly assigning sentiment values to test instances [1].",
+  "warnings": []
+ },
+ {
+  "system": "current",
+  "id": "e9a0a69eacd554141f56b60ab2d1912cc33f526a",
+  "question": "what was the baseline?",
+  "answer": "The baseline system was created by randomly assigning sentiment values to test instances [1]. It achieved a macro average f-score of 0.331 for the HI-EN dataset and 0.339 for the BN-EN dataset [2].",
+  "warnings": []
+ },
+ {
+  "system": "original",
+  "id": "6b302280522c350c4d1527d8c6ebc5b470f9314c",
+  "question": "How is severity identified and what metric is used to quantify it?",
+  "answer": "Based on the provided text, severity is identified using a **two-tier classification system** based on human review:\n\n*   **Tier A:** True responses that are alarming and require urgent attention.\n*   **Tier B:** Responses that are concerning in nature but require further review.\n\nThe text notes that for the purpose of the system's binary classification, both tiers are treated equivalently as \"alerts.\" The document does not specify a single metric used to quantify severity within these tiers; instead, it relies on human reviewers (\"team of reviewers\" and \"hand-scorers\") to determine which responses fall into Tier A or Tier B.",
+  "warnings": []
+ },
+ {
+  "system": "original-prompted",
+  "id": "6b302280522c350c4d1527d8c6ebc5b470f9314c",
+  "question": "How is severity identified and what metric is used to quantify it?",
+  "answer": "Severity is identified by classifying alerts into Tier A (alarming) and Tier B (concerning), while the metric used to quantify it involves scoring responses with an engine to determine a threshold for flagging them as alerts [2][3].",
+  "warnings": []
+ },
+ {
+  "system": "current",
+  "id": "6b302280522c350c4d1527d8c6ebc5b470f9314c",
+  "question": "How is severity identified and what metric is used to quantify it?",
+  "answer": "NOT FOUND",
+  "warnings": []
+ },
+ {
+  "system": "original",
+  "id": "bc6ad5964f444cf414b661a4b942dafb7640c564",
+  "question": "Which datasets do they evaluate on?",
+  "answer": "Based on the provided text, they evaluate their method on **84 domains** that meet specific criteria: having at least 50 narratives and 3 event types. The text does not provide the specific names of these datasets or domains.",
+  "warnings": []
+ },
+ {
+  "system": "original-prompted",
+  "id": "bc6ad5964f444cf414b661a4b942dafb7640c564",
+  "question": "Which datasets do they evaluate on?",
+  "answer": "The evaluation was conducted on 84 domains containing narratives and events [1].",
+  "warnings": []
+ },
+ {
+  "system": "current",
+  "id": "bc6ad5964f444cf414b661a4b942dafb7640c564",
+  "question": "Which datasets do they evaluate on?",
+  "answer": "The paper evaluates its algorithm on several natural datasets, including the OMICS corpus [6].",
+  "warnings": []
+ },
+ {
+  "system": "original",
+  "id": "bd191d95806cee4cf80295e9ce1cd227aba100ab",
+  "question": "What was the new Finnish model trained on?",
+  "answer": "Based on the provided text, I do not know what specific data or corpus the new Finnish model was trained on. The abstract mentions that \"the feasibility of training high quality deep transfer learning models hinges on the availability of pretraining data,\" but it does not list the specific datasets used for the Finnish BERT model.",
+  "warnings": []
+ },
+ {
+  "system": "original-prompted",
+  "id": "bd191d95806cee4cf80295e9ce1cd227aba100ab",
+  "question": "What was the new Finnish model trained on?",
+  "answer": "NOT FOUND",
+  "warnings": []
+ },
+ {
+  "system": "current",
+  "id": "bd191d95806cee4cf80295e9ce1cd227aba100ab",
+  "question": "What was the new Finnish model trained on?",
+  "answer": "The new Finnish model was trained on a large unannotated corpus of Finnish that was compiled and carefully filtered [3].",
+  "warnings": []
+ }
+]
